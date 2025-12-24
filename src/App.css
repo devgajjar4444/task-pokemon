@@ -1,38 +1,255 @@
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
   min-height: 100vh;
+  background: #ffffff;
+  color: #111827;
+}
+
+
+.navbar {
+  height: 60px;
+  background: #F34D61;
+  box-shadow: 0px 4px 4px 0px #00000026;
+  display: flex;
+  align-items: center;
+}
+
+.navbarInner {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 10px clamp(16px, 10vw, 200px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.brandIcon {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid rgba(255,255,255,0.9);
+  position: relative;
+}
+
+.brandIcon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.95);
+  transform: translate(-50%, -50%);
+}
+
+.navbarSearch {
+  width: 420px;
+  max-width: 100%;
+}
+
+.navbarSearchInput {
+  width: 100%;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.65);
+  padding: 0 10px;
+  outline: none;
+  font-size: 12px;
+}
+
+.frame {
+  width: 1400px;
+  height: 890px;
+  margin: 30px auto 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.controlsRow {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(3, 140px);
+  gap: 10px;
+}
+
+.select {
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  padding: 0 8px;
+  font-size: 12px;
+  outline: none;
+  background: #ffffff;
+}
+
+.select:focus {
+  border-color: #a5b4fc;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.errorBanner {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 328px);
+  justify-content: center;
+  gap: 22px;
+}
+
+.pokeCard {
+  width: 328px;
+  height: 344px;
+  border-radius: 8px;
+  padding: 4px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.pokeCardTop {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 10px;
+}
+
+.pokeCardId {
+  color: rgba(255,255,255,0.95);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pokeCardInner {
+  height: calc(100% - 34px);
+  background: #ffffff;
+  border-radius: 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
+  padding: 18px 12px 14px;
+  box-sizing: border-box;
+}
+
+.pokeImageWrap {
+  width: 100%;
+  height: 180px;
+  display: flex;
+  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.pokeImage {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.pokeName {
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.typeRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.typeBadge {
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: none;
+}
+
+.loadMoreRow {
+  display: flex;
+  justify-content: center;
+  margin-top: 0;
+}
+
+.loadMoreButton {
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 18px;
+  border: none;
+  background: #F34D61;
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.loadMoreButton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .cardGrid {
+    grid-template-columns: repeat(2, 328px);
   }
-  to {
-    transform: rotate(360deg);
+  .frame {
+    width: 100%;
+    height: auto;
+    padding: 0 16px 36px;
+  }
+}
+
+@media (max-width: 560px) {
+  .filters {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+  .controlsRow {
+    justify-content: stretch;
+  }
+  .navbarSearch {
+    width: 200px;
+  }
+  .cardGrid {
+    grid-template-columns: 328px;
+  }
+  .frame {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .cardGrid {
+    grid-template-columns: 1fr;
+  }
+  .pokeCard {
+    width: 100%;
   }
 }
